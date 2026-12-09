@@ -1,0 +1,8 @@
+.venv
+.git
+logs
+tests
+evals
+__pycache__
+.env
+.azure
