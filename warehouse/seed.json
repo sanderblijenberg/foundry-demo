@@ -1,0 +1,27 @@
+{
+  "_note": "Synthetic demo data. Every customer, SKU, address and number is made up.",
+  "orders": [
+    {"id": 1040, "customer": "Kade Koffie (fictional)", "status": "shipped", "carrier": "DemoParcel", "tracking": "DEMO-TRK-1040", "lines": [{"sku": "SKU-1001", "qty": 40}]},
+    {"id": 1041, "customer": "Veluwe Fietsen (fictional)", "status": "shipped", "carrier": "DemoParcel", "tracking": "DEMO-TRK-1041", "lines": [{"sku": "SKU-2002", "qty": 6}, {"sku": "SKU-2003", "qty": 12}]},
+    {"id": 1042, "customer": "Delta Tegels (fictional)", "status": "picking", "lines": [{"sku": "SKU-3001", "qty": 120}]},
+    {"id": 1043, "customer": "Noorderlicht Lampen (fictional)", "status": "received", "lines": [{"sku": "SKU-4001", "qty": 30}, {"sku": "SKU-4002", "qty": 30}]},
+    {"id": 1044, "customer": "Kade Koffie (fictional)", "status": "shipped", "carrier": "DemoFreight", "tracking": "DEMO-TRK-1044", "lines": [{"sku": "SKU-1002", "qty": 25}]},
+    {"id": 1045, "customer": "Veluwe Fietsen (fictional)", "status": "on_hold", "hold_reason": "credit check", "lines": [{"sku": "SKU-2002", "qty": 10}]},
+    {"id": 1046, "customer": "Delta Tegels (fictional)", "status": "ready_to_ship", "lines": [{"sku": "SKU-3002", "qty": 64}]},
+    {"id": 1047, "customer": "Noorderlicht Lampen (fictional)", "status": "on_hold", "hold_reason": "address check", "lines": [{"sku": "SKU-4001", "qty": 15}]},
+    {"id": 1048, "customer": "Hanze Kantoor (fictional)", "status": "received", "lines": [{"sku": "SKU-5001", "qty": 200}]},
+    {"id": 1049, "customer": "Hanze Kantoor (fictional)", "status": "cancelled", "lines": [{"sku": "SKU-5002", "qty": 50}]}
+  ],
+  "stock": [
+    {"sku": "SKU-1001", "description": "Coffee beans 1 kg", "location": "A-01-03", "on_hand": 480, "reserved": 0},
+    {"sku": "SKU-1002", "description": "Coffee filters 100 pcs", "location": "A-01-04", "on_hand": 75, "reserved": 0},
+    {"sku": "SKU-2002", "description": "Bicycle tyre 28 inch", "location": "B-02-01", "on_hand": 34, "reserved": 10},
+    {"sku": "SKU-2003", "description": "Bicycle inner tube 28 inch", "location": "B-02-02", "on_hand": 260, "reserved": 0},
+    {"sku": "SKU-3001", "description": "Floor tile 60x60 grey", "location": "C-10-01", "on_hand": 900, "reserved": 120},
+    {"sku": "SKU-3002", "description": "Tile adhesive 25 kg", "location": "C-10-05", "on_hand": 64, "reserved": 64},
+    {"sku": "SKU-4001", "description": "LED bulb E27 warm white", "location": "D-04-02", "on_hand": 40, "reserved": 45},
+    {"sku": "SKU-4002", "description": "LED bulb GU10", "location": "D-04-03", "on_hand": 310, "reserved": 30},
+    {"sku": "SKU-5001", "description": "Copy paper A4 500 sheets", "location": "E-01-01", "on_hand": 1500, "reserved": 200},
+    {"sku": "SKU-5002", "description": "Ring binder A4", "location": "E-01-02", "on_hand": 0, "reserved": 0}
+  ]
+}

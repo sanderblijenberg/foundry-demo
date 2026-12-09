@@ -1,0 +1,9 @@
+# Versions current on 2026-12-09. The Foundry hosting package is a prerelease.
+agent-framework-core==1.27.0
+agent-framework-foundry==2.0.0
+agent-framework-foundry-hosting==1.0.0b261208
+azure-identity==1.27.1
+mcp==2.3.0
+fastapi==0.166.0
+uvicorn==0.56.0
+httpx==0.29.0
