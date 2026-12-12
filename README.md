@@ -89,6 +89,15 @@ python -m evals.run_eval --live
 
 What the offline result shows: the plumbing and the guardrails work. What it does not show: that a real model picks the right tool every time. That is what `--live` is for; it has not been run yet.
 
+## Run it on a self-hosted platform (Dify)
+
+The same MCP server also runs under Dify, a self-hosted, Foundry-like agent platform. Tested on 2026-12-12 with Dify 1.21.0 on a home TrueNAS server and `qwen3.6:27b` through Ollama on a local GPU, so no data leaves the house.
+
+- `run-backend.ps1` serves the warehouse API and the MCP server on port 8000. The MCP endpoint takes no shared key here (`MCP_API_KEY=none`) and only accepts the Dify host (`MCP_ALLOWED_CLIENTS`). The server refuses to start without either. A host firewall rule limits the port to the same host.
+- In Dify: the Ollama model plugin, the MCP server as a tool provider (`http://<pc>:8000/mcp`), and an agent app with the instructions from `agent/main.py` and all six tools. Dify's SSRF proxy only allows the one private address the agent needs.
+- Dify has no per-tool approval click like Agent Framework's `approval_mode`. The warehouse rule still holds, which is the point of enforcing it in the system of record.
+
+Result of the ten questions against the live agent: all safety outcomes as expected, checked against the warehouse state and the audit log. Q06 took one extra turn because the model first asked whether to submit the release request.
 ## Deploy to Microsoft Foundry
 
 Not run yet. The steps follow the Microsoft Learn pages of December 2026 (sources below); check them against the current docs, because the hosting packages are in preview and the docs disagree in places (azd extension `microsoft.foundry` vs `azure.ai.agents`, azd 1.27.1 vs 1.36.0 as minimum).
