@@ -74,11 +74,15 @@ def build_mcp_tool(url: str | None = None, api_key: str | None = None) -> MCPStr
 
 
 def build_agent(mode: str | None = None, mcp_url: str | None = None, mcp_key: str | None = None) -> Agent:
+    mode = mode or agent_mode()
+    # Foundry's hosting layer keeps the conversation, so the model service need not store it.
+    options = {"store": False} if mode == "foundry" else None
     return Agent(
         client=build_chat_client(mode),
         name="warehouse-agent",
         instructions=INSTRUCTIONS,
         tools=[build_mcp_tool(mcp_url, mcp_key)],
+        default_options=options,
     )
 
 

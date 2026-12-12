@@ -25,6 +25,8 @@ def write(record: dict) -> None:
     line = json.dumps(record, ensure_ascii=False, default=str)
     with _lock, path.open("a", encoding="utf-8") as fh:
         fh.write(line + "\n")
+    if os.environ.get("AUDIT_STDOUT"):
+        print("AUDIT " + line, flush=True)
 
 
 def _clip(value):

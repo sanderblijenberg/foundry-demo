@@ -1,0 +1,14 @@
+.venv/
+.git/
+.github/
+.azure/
+tests/
+evals/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+Dockerfile*
+.dockerignore
+tools/
