@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import hmac
+import ipaddress
 import logging
 import os
 import re
@@ -201,11 +202,54 @@ def mcp_key() -> str:
     return key
 
 
+def allowed_networks() -> list[ipaddress.IPv4Network | ipaddress.IPv6Network]:
+    """Client networks from MCP_ALLOWED_CLIENTS (comma-separated CIDRs); empty means any."""
+    raw = os.environ.get("MCP_ALLOWED_CLIENTS", "")
+    return [ipaddress.ip_network(part.strip(), strict=False) for part in raw.split(",") if part.strip()]
+
+
+class ClientAllowlist:
+    """ASGI wrapper: only clients from the given networks get through (403 otherwise)."""
+
+    def __init__(self, app, networks):
+        self.app, self.networks = app, networks
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http":
+            host = (scope.get("client") or ("", 0))[0]
+            try:
+                ok = any(ipaddress.ip_address(host) in net for net in self.networks)
+            except ValueError:
+                ok = False
+            if not ok:
+                log.warning("Refused MCP client %s (not in MCP_ALLOWED_CLIENTS)", host)
+                await send({"type": "http.response.start", "status": 403,
+                            "headers": [(b"content-type", b"application/json")]})
+                await send({"type": "http.response.body", "body": b'{"detail":"forbidden"}'})
+                return
+        await self.app(scope, receive, send)
+
+
 def http_app(client: WarehouseClient | None = None, host: str = "127.0.0.1"):
-    """Streamable-HTTP MCP app at /mcp, behind bearer-key auth."""
+    """Streamable-HTTP MCP app at /mcp, behind bearer-key auth and/or a client allowlist.
+
+    ``MCP_API_KEY=none`` drops the bearer key, which is only allowed together with
+    ``MCP_ALLOWED_CLIENTS``: for a client such as a low-code platform that should not
+    hold a shared secret, the network position is then the credential.
+    """
     server = build_server(client)
     app = server.streamable_http_app(stateless_http=True, host=host)
-    return BearerAuth(app, mcp_key()), server
+    networks = allowed_networks()
+    if os.environ.get("MCP_API_KEY") == "none":
+        if not networks:
+            raise RuntimeError("MCP_API_KEY=none is only allowed together with MCP_ALLOWED_CLIENTS")
+        log.warning("MCP bearer key disabled; access limited to %s", ", ".join(map(str, networks)))
+        wrapped = app
+    else:
+        wrapped = BearerAuth(app, mcp_key())
+    if networks:
+        wrapped = ClientAllowlist(wrapped, networks)
+    return wrapped, server
 
 
 def main(argv=None):

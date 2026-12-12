@@ -92,3 +92,24 @@ def test_backend_serves_api_and_protected_mcp():
         assert client.get("/health").json() == {"status": "ok"}
         assert client.get("/orders/1042").status_code == 401
         assert client.post("/mcp", json={}).status_code == 401
+
+
+def test_allowlist_without_bearer_key(monkeypatch):
+    monkeypatch.setenv("MCP_API_KEY", "none")
+    monkeypatch.setenv("MCP_ALLOWED_CLIENTS", "192.168.1.97/32")
+    app, _ = http_app(WarehouseClient(base_url="http://unused"))
+
+    async def status(client_ip):
+        transport = httpx.ASGITransport(app=app, client=(client_ip, 40000))
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+            return (await c.post("/mcp/", json={})).status_code
+
+    assert asyncio.run(status("192.168.1.50")) == 403
+    assert asyncio.run(status("192.168.1.97")) != 403
+
+
+def test_no_bearer_key_without_allowlist_is_refused(monkeypatch):
+    monkeypatch.setenv("MCP_API_KEY", "none")
+    monkeypatch.delenv("MCP_ALLOWED_CLIENTS", raising=False)
+    with pytest.raises(RuntimeError):
+        http_app(WarehouseClient(base_url="http://unused"))
