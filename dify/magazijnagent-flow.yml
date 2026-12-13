@@ -970,10 +970,11 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        answer: 'Het WMS gaf een fout terug, er is niets veranderd: {{#t_status.error_message#}}{{#t_stock.error_message#}}{{#t_list.error_message#}}{{#t_req.error_message#}}{{#t_rel.error_message#}}'
+        answer: 'Het WMS is technisch niet bereikbaar of de aanroep liep vast. Er
+          is niets veranderd. Melding: {{#t_status.error_message#}}{{#t_stock.error_message#}}{{#t_list.error_message#}}{{#t_req.error_message#}}{{#t_rel.error_message#}}'
         desc: ''
         selected: true
-        title: WMS weigert of vindt niets
+        title: 'Technische fout: WMS niet bereikbaar'
         type: answer
         variables: []
       height: 206

@@ -527,7 +527,7 @@ workflow:
       positionAbsolute:
         x: 0
         y: 330
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -1081,13 +1081,13 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        answer: '{{#llm.text#}}'
+        answer: /
         desc: ''
         selected: false
         title: Antwoord
         type: answer
         variables: []
-      height: 102
+      height: 100
       id: a_ok
       position:
         x: 4220
@@ -1102,10 +1102,11 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        answer: 'Het WMS gaf een fout terug, er is niets veranderd: {{#t_status.error_message#}}{{#t_stock.error_message#}}{{#t_list.error_message#}}{{#t_req.error_message#}}{{#t_rel.error_message#}}'
+        answer: 'Het WMS is technisch niet bereikbaar of de aanroep liep vast. Er
+          is niets veranderd. Melding: {{#t_status.error_message#}}{{#t_stock.error_message#}}{{#t_list.error_message#}}{{#t_req.error_message#}}{{#t_rel.error_message#}}'
         desc: ''
-        selected: false
-        title: WMS weigert of vindt niets
+        selected: true
+        title: 'Technische fout: WMS niet bereikbaar'
         type: answer
         variables: []
       height: 206
@@ -1116,7 +1117,7 @@ workflow:
       positionAbsolute:
         x: 2940
         y: 860
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -1434,7 +1435,7 @@ workflow:
           - query
           value_type: string
           variable: vraag
-      height: 88
+      height: 52
       id: build
       position:
         x: 320
@@ -1449,7 +1450,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: -1421.0475396163465
-      y: 344.5250208507089
-      zoom: 0.7005838198498748
+      x: -758.5251718107938
+      y: -186.64246115844617
+      zoom: 0.9244258924514022
   rag_pipeline_variables: []
