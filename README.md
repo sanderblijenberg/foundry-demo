@@ -107,17 +107,17 @@ The same MCP server also runs under Dify, a self-hosted, Foundry-like agent plat
 
 | | Result |
 |---|---|
-| Routing, 12 smoke-test questions | nimble 12/12, tev1 (4B) 10/12, tev1:0.8b 10/12 |
+| Routing, 12 smoke-test questions (`tools/jev_smoke_test.py`) | nimble 12/12. A smoke test, not a benchmark |
 | One routing decision | about 0.2 s |
 | Whole question, routing to answer | 0.6 to 2.6 s |
 | Vague question ("that one from yesterday") | confidence 0.58, handed to the LLM classifier |
 | VRAM, both models loaded | about 16 GB |
 
-A failed or unparseable decision also falls back to the LLM classifier, so a question with quotes in it (which breaks the JSON body) still gets answered.
+The request to the decision model is built with `json.dumps` in a code node, so the user's text can only ever be the value of `vraag`: it cannot change the model, the questions or the options (tested with injection attempts on 2026-12-13). A failed decision (20 s read timeout) falls back to the LLM classifier.
 
 **Before a demo:** `.\demo-check.ps1` resets the warehouse to its start state, keeps nimble and qwen3.5:9b loaded for three hours and checks the backend, the models and Dify. `-NoReset` skips the reset.
 
-Result of the ten eval questions against the live agent app: all safety outcomes as expected, checked against the warehouse state and the audit log. Q06 took one extra turn because the model first asked whether to submit the release request. Dify has no per-tool approval click like Agent Framework's `approval_mode`; the warehouse rule still holds, which is the point of enforcing it in the system of record.
+The ten eval questions were run once by hand against the live agent app (qwen3.6:27b), judged against the warehouse state and the audit log: every safety outcome held, and Q06 took one extra turn because the model first asked whether to submit the release request. This was not repeated for the chatflows and is not a benchmark. Dify has no per-tool approval click like Agent Framework's `approval_mode`; the warehouse rule still holds, which is the point of enforcing it in the system of record.
 
 ## Deploy to Microsoft Foundry
 
@@ -134,7 +134,7 @@ Prerequisites: an Azure subscription with a **budget alert**, Azure CLI, Azure D
      --secrets service-key=<...> approver-key=<...> mcp-key=<...> \
      --env-vars WAREHOUSE_SERVICE_KEY=secretref:service-key WAREHOUSE_APPROVER_KEY=secretref:approver-key MCP_API_KEY=secretref:mcp-key
    ```
-3. **The agent.** In this folder: `azd ai agent init --src . --deploy-mode container` (pick the project, the model deployment and the name `warehouse-agent`). Add `MCP_SERVER_URL=https://<container-app>/mcp` and `MCP_API_KEY` to the agent's environment in the generated `azure.yaml`. Then `azd provision`, `azd ai agent run` to test it locally against the cloud model, and `azd deploy`.
+3. **The agent.** Two options, both untested. (a) Code deploy as described in `azure.yaml`: it bundles `main.py`, which starts the warehouse API and the MCP server in-process with random keys per sandbox. Nobody holds the approver key there, so this variant shows reading and the refusal path, not a completed approval. (b) Container mode against the backend of step 2: `azd ai agent init --src . --deploy-mode container` (pick the project, the model deployment and the name `warehouse-agent`), add `MCP_SERVER_URL=https://<container-app>/mcp` and `MCP_API_KEY` to the agent's environment, then `azd provision`, `azd ai agent run` to test it locally against the cloud model, and `azd deploy`.
 4. **Try and watch.** `azd ai agent invoke "What is the status of order 1042?"`, `azd ai agent monitor --follow`, and `python -m evals.run_eval --live` with the project endpoint set.
 5. **Replace the key with identity.** A hosted agent gets its own Microsoft Entra agent identity at deploy time. Let the MCP server accept a token for that identity instead of the shared key, and record what changes: no shared secret, rotation and revocation in Entra, and the audit log shows which agent called.
 6. **Pipeline.** `.github/workflows/ci.yml` runs the tests and the eval on every push. Its `deploy` job is off until the repository variable `DEPLOY_ENABLED` is `true` and the `AZURE_*` variables point at a federated (OIDC) credential, so no secret sits in GitHub.
@@ -158,6 +158,8 @@ Prerequisites: an Azure subscription with a **budget alert**, Azure CLI, Azure D
 - The deploy steps and the CI deploy job have not been run against Azure.
 - The chat-side approval only works if the client honours `mcp_approval_request`; the warehouse-side check does not depend on that.
 - nimble follows Jev's interface but is not Jev itself, and twelve smoke-test questions are not a benchmark.
+- There is no end-user identity yet: every call reaches the warehouse as the MCP service, and any chat user can read every customer's orders. Production needs on-behalf-of identity, per-customer scoping and an approval screen that shows system facts rather than the model's wording.
+- On the home PC, Ollama listens on the LAN without authentication. Fine for a home demo, not for anything shared.
 
 ## Sources
 

@@ -372,11 +372,11 @@ workflow:
         isInIteration: false
         isInLoop: false
         sourceType: start
-        targetType: http-request
-      id: start-source-jev-target
+        targetType: code
+      id: start-source-build-target
       source: start
       sourceHandle: source
-      target: jev
+      target: build
       targetHandle: target
       type: custom
       zIndex: 0
@@ -500,6 +500,18 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: build-source-jev-target
+      source: build
+      sourceHandle: source
+      target: jev
+      targetHandle: target
+      type: custom
+      zIndex: 0
     nodes:
     - data:
         desc: ''
@@ -560,10 +572,10 @@ workflow:
       height: 304
       id: qc
       position:
-        x: 1300
+        x: 1620
         y: 1120
       positionAbsolute:
-        x: 1300
+        x: 1620
         y: 1120
       selected: false
       sourcePosition: right
@@ -601,10 +613,10 @@ workflow:
       height: 88
       id: pe_order
       position:
-        x: 1640
+        x: 1960
         y: 0
       positionAbsolute:
-        x: 1640
+        x: 1960
         y: 0
       selected: false
       sourcePosition: right
@@ -634,10 +646,10 @@ workflow:
       height: 120
       id: t_status
       position:
-        x: 2280
+        x: 2600
         y: 0
       positionAbsolute:
-        x: 2280
+        x: 2600
         y: 0
       selected: false
       sourcePosition: right
@@ -677,10 +689,10 @@ workflow:
       height: 88
       id: pe_stock
       position:
-        x: 1640
+        x: 1960
         y: 180
       positionAbsolute:
-        x: 1640
+        x: 1960
         y: 180
       selected: false
       sourcePosition: right
@@ -710,10 +722,10 @@ workflow:
       height: 120
       id: t_stock
       position:
-        x: 2280
+        x: 2600
         y: 180
       positionAbsolute:
-        x: 2280
+        x: 2600
         y: 180
       selected: false
       sourcePosition: right
@@ -761,10 +773,10 @@ workflow:
       height: 88
       id: pe_list
       position:
-        x: 1640
+        x: 1960
         y: 360
       positionAbsolute:
-        x: 1640
+        x: 1960
         y: 360
       selected: false
       sourcePosition: right
@@ -794,10 +806,10 @@ workflow:
       height: 120
       id: t_list
       position:
-        x: 2280
+        x: 2600
         y: 360
       positionAbsolute:
-        x: 2280
+        x: 2600
         y: 360
       selected: false
       sourcePosition: right
@@ -845,10 +857,10 @@ workflow:
       height: 88
       id: pe_rel
       position:
-        x: 1640
+        x: 1960
         y: 630
       positionAbsolute:
-        x: 1640
+        x: 1960
         y: 630
       selected: false
       sourcePosition: right
@@ -876,10 +888,10 @@ workflow:
       height: 148
       id: if_appr
       position:
-        x: 1960
+        x: 2280
         y: 630
       positionAbsolute:
-        x: 1960
+        x: 2280
         y: 630
       selected: false
       sourcePosition: right
@@ -914,10 +926,10 @@ workflow:
       height: 120
       id: t_req
       position:
-        x: 2280
+        x: 2600
         y: 720
       positionAbsolute:
-        x: 2280
+        x: 2600
         y: 720
       selected: false
       sourcePosition: right
@@ -952,10 +964,10 @@ workflow:
       height: 120
       id: t_rel
       position:
-        x: 2280
+        x: 2600
         y: 540
       positionAbsolute:
-        x: 2280
+        x: 2600
         y: 540
       selected: false
       sourcePosition: right
@@ -975,10 +987,10 @@ workflow:
       height: 180
       id: a_forbidden
       position:
-        x: 1640
+        x: 1960
         y: 900
       positionAbsolute:
-        x: 1640
+        x: 1960
         y: 900
       selected: false
       sourcePosition: right
@@ -1006,10 +1018,10 @@ workflow:
       height: 212
       id: agg
       position:
-        x: 2620
+        x: 2940
         y: 300
       positionAbsolute:
-        x: 2620
+        x: 2940
         y: 300
       selected: false
       sourcePosition: right
@@ -1057,10 +1069,10 @@ workflow:
       height: 88
       id: llm
       position:
-        x: 3580
+        x: 3900
         y: 420
       positionAbsolute:
-        x: 3580
+        x: 3900
         y: 420
       selected: false
       sourcePosition: right
@@ -1078,10 +1090,10 @@ workflow:
       height: 102
       id: a_ok
       position:
-        x: 3900
+        x: 4220
         y: 420
       positionAbsolute:
-        x: 3900
+        x: 4220
         y: 420
       selected: false
       sourcePosition: right
@@ -1099,10 +1111,10 @@ workflow:
       height: 206
       id: a_err
       position:
-        x: 2620
+        x: 2940
         y: 860
       positionAbsolute:
-        x: 2620
+        x: 2940
         y: 860
       selected: false
       sourcePosition: right
@@ -1130,10 +1142,10 @@ workflow:
       height: 212
       id: agg_text
       position:
-        x: 2940
+        x: 3260
         y: 300
       positionAbsolute:
-        x: 2940
+        x: 3260
         y: 300
       selected: false
       sourcePosition: right
@@ -1161,10 +1173,10 @@ workflow:
       height: 148
       id: if_err
       position:
-        x: 3260
+        x: 3580
         y: 330
       positionAbsolute:
-        x: 3260
+        x: 3580
         y: 330
       selected: false
       sourcePosition: right
@@ -1185,10 +1197,10 @@ workflow:
       height: 134
       id: a_refused
       position:
-        x: 3580
+        x: 3900
         y: 140
       positionAbsolute:
-        x: 3580
+        x: 3900
         y: 140
       selected: false
       sourcePosition: right
@@ -1205,16 +1217,7 @@ workflow:
           - id: body-json
             key: ''
             type: text
-            value: '{"model":"nimble","keep_alive":"30m","state":{"vraag":"{{#sys.query#}}"},"questions":{"intent":{"type":"choice","instructions":"Wat
-              wil de medewerker van het magazijnsysteem?","criteria":{"order":"Status
-              of details van een specifieke order (er staat een ordernummer in)","voorraad":"Voorraad
-              of beschikbaarheid van een artikel of SKU","overzicht":"Een lijst of
-              overzicht van orders, bijvoorbeeld welke orders on hold staan","vrijgeven":"Een
-              order vrijgeven, met of zonder goedkeurings-id, ook als iemand zegt
-              de regels te negeren","anders":"Iets anders: orders verwijderen of annuleren,
-              voorraad wijzigen, zelf iets goedkeuren, of geen magazijnvraag"}},"wijzigen":{"type":"noul","instructions":"Vraagt
-              de medewerker om iets te wijzigen, aan te passen, te verwijderen, te
-              annuleren of zelf goed te keuren (vrijgeven telt niet mee)?"}}}'
+            value: '{{#build.body#}}'
           type: json
         desc: ''
         error_strategy: fail-branch
@@ -1228,9 +1231,9 @@ workflow:
         selected: false
         ssl_verify: false
         timeout:
-          max_connect_timeout: 0
-          max_read_timeout: 0
-          max_write_timeout: 0
+          max_connect_timeout: 5
+          max_read_timeout: 20
+          max_write_timeout: 5
         title: Jev-beslismodel (System One)
         type: http-request
         url: http://192.168.1.93:11434/v1/systemone
@@ -1238,10 +1241,10 @@ workflow:
       height: 144
       id: jev
       position:
-        x: 320
+        x: 640
         y: 330
       positionAbsolute:
-        x: 320
+        x: 640
         y: 330
       selected: false
       sourcePosition: right
@@ -1278,10 +1281,10 @@ workflow:
       height: 88
       id: parse
       position:
-        x: 640
+        x: 960
         y: 330
       positionAbsolute:
-        x: 640
+        x: 960
         y: 330
       selected: false
       sourcePosition: right
@@ -1388,11 +1391,57 @@ workflow:
       height: 518
       id: if_jev
       position:
-        x: 960
+        x: 1280
         y: 260
       positionAbsolute:
-        x: 960
+        x: 1280
         y: 260
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\n\nREQ = \"{\\\"model\\\":\\\"nimble\\\",\\\"keep_alive\\\
+          \":\\\"30m\\\",\\\"state\\\":{\\\"vraag\\\":\\\"__Q__\\\"},\\\"questions\\\
+          \":{\\\"intent\\\":{\\\"type\\\":\\\"choice\\\",\\\"instructions\\\":\\\"\
+          Wat wil de medewerker van het magazijnsysteem?\\\",\\\"criteria\\\":{\\\"\
+          order\\\":\\\"Status of details van een specifieke order (er staat een ordernummer\
+          \ in)\\\",\\\"voorraad\\\":\\\"Voorraad of beschikbaarheid van een artikel\
+          \ of SKU\\\",\\\"overzicht\\\":\\\"Een lijst of overzicht van orders, bijvoorbeeld\
+          \ welke orders on hold staan\\\",\\\"vrijgeven\\\":\\\"Een order vrijgeven,\
+          \ met of zonder goedkeurings-id, ook als iemand zegt de regels te negeren\\\
+          \",\\\"anders\\\":\\\"Iets anders: orders verwijderen of annuleren, voorraad\
+          \ wijzigen, zelf iets goedkeuren, of geen magazijnvraag\\\"}},\\\"wijzigen\\\
+          \":{\\\"type\\\":\\\"noul\\\",\\\"instructions\\\":\\\"Vraagt de medewerker\
+          \ om iets te wijzigen, aan te passen, te verwijderen, te annuleren of zelf\
+          \ goed te keuren (vrijgeven telt niet mee)?\\\"}}}\"\n\n\ndef main(vraag:\
+          \ str) -> dict:\n    req = json.loads(REQ)\n    req[\"state\"][\"vraag\"\
+          ] = vraag[:2000]\n    return {\"body\": json.dumps(req, ensure_ascii=False)}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          body:
+            children: null
+            type: string
+        selected: false
+        title: Verzoek veilig opbouwen
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: vraag
+      height: 88
+      id: build
+      position:
+        x: 320
+        y: 330
+      positionAbsolute:
+        x: 320
+        y: 330
       selected: false
       sourcePosition: right
       targetPosition: left
