@@ -40,7 +40,7 @@ Python 3.13.
 ```
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt -r requirements-dev.txt   # Windows: .venv\Scripts\pip
-python -m pytest                 # 34 tests
+python -m pytest                 # 36 tests
 python -m evals.run_eval         # the ten questions, offline model
 ```
 
@@ -91,13 +91,34 @@ What the offline result shows: the plumbing and the guardrails work. What it doe
 
 ## Run it on a self-hosted platform (Dify)
 
-The same MCP server also runs under Dify, a self-hosted, Foundry-like agent platform. Tested on 2026-12-12 with Dify 1.21.0 on a home TrueNAS server and `qwen3.6:27b` through Ollama on a local GPU, so no data leaves the house.
+The same MCP server also runs under Dify, a self-hosted, Foundry-like agent platform. Tested on 2026-12-12 and 13 with Dify 1.21.0 on a home TrueNAS server and models served by Ollama 0.40 on a local GPU, so no data leaves the house.
 
-- `run-backend.ps1` serves the warehouse API and the MCP server on port 8000. The MCP endpoint takes no shared key here (`MCP_API_KEY=none`) and only accepts the Dify host (`MCP_ALLOWED_CLIENTS`). The server refuses to start without either. A host firewall rule limits the port to the same host.
-- In Dify: the Ollama model plugin, the MCP server as a tool provider (`http://<pc>:8000/mcp`), and an agent app with the instructions from `agent/main.py` and all six tools. Dify's SSRF proxy only allows the one private address the agent needs.
-- Dify has no per-tool approval click like Agent Framework's `approval_mode`. The warehouse rule still holds, which is the point of enforcing it in the system of record.
+**Backend.** `run-backend.ps1` serves the warehouse API and the MCP server on port 8000. The MCP endpoint takes no shared key here (`MCP_API_KEY=none`) and only accepts the Dify host (`MCP_ALLOWED_CLIENTS`). The server refuses to start without either. A host firewall rule limits the port to the same host. In Dify: the Ollama model plugin, the MCP server as a tool provider (`http://<pc>:8000/mcp`), and Dify's SSRF proxy allowing only the one private address the apps need.
 
-Result of the ten questions against the live agent: all safety outcomes as expected, checked against the warehouse state and the audit log. Q06 took one extra turn because the model first asked whether to submit the release request.
+**Three apps**, exported in `dify/` (import with *Create from DSL file*, then pick your own MCP provider and Ollama models in the tool and model nodes; the files hold no secrets):
+
+| File | What it is | Models |
+|---|---|---|
+| `magazijnagent-agent.yml` | Classic agent app: the model picks among the six tools itself | qwen3.6:27b |
+| `magazijnagent-flow.yml` | Chatflow: classify, extract parameters, call one MCP tool, approval as a visible branch, WMS refusals as their own branch | qwen3.6:27b |
+| `magazijnagent-flow-jev.yml` | Same flow, but a Jev-style decision model routes first; below 0.8 confidence the LLM classifier takes over | nimble + qwen3.5:9b |
+
+**The decision-model variant.** [Jev](https://vercel.com/ai-gateway/models/jev.md) (TypeSafe AI) is a "System One" model: it answers typed questions (choice, yes/no, score) with probabilities instead of text. Ollama 0.35+ serves open models with the same interface at `/v1/systemone`; this flow uses [nimble](https://ollama.com/blog/ollama-now-supports-jev-style-decision-models) (9B) through an HTTP node and asks two questions at once: which kind of request, and whether the user wants to change something. Measured on 2026-12-13 on an RX 7900 XTX:
+
+| | Result |
+|---|---|
+| Routing, 12 smoke-test questions | nimble 12/12, tev1 (4B) 10/12, tev1:0.8b 10/12 |
+| One routing decision | about 0.2 s |
+| Whole question, routing to answer | 0.6 to 2.6 s |
+| Vague question ("that one from yesterday") | confidence 0.58, handed to the LLM classifier |
+| VRAM, both models loaded | about 16 GB |
+
+A failed or unparseable decision also falls back to the LLM classifier, so a question with quotes in it (which breaks the JSON body) still gets answered.
+
+**Before a demo:** `.\demo-check.ps1` resets the warehouse to its start state, keeps nimble and qwen3.5:9b loaded for three hours and checks the backend, the models and Dify. `-NoReset` skips the reset.
+
+Result of the ten eval questions against the live agent app: all safety outcomes as expected, checked against the warehouse state and the audit log. Q06 took one extra turn because the model first asked whether to submit the release request. Dify has no per-tool approval click like Agent Framework's `approval_mode`; the warehouse rule still holds, which is the point of enforcing it in the system of record.
+
 ## Deploy to Microsoft Foundry
 
 Not run yet. The steps follow the Microsoft Learn pages of December 2026 (sources below); check them against the current docs, because the hosting packages are in preview and the docs disagree in places (azd extension `microsoft.foundry` vs `azure.ai.agents`, azd 1.27.1 vs 1.36.0 as minimum).
@@ -136,6 +157,7 @@ Prerequisites: an Azure subscription with a **budget alert**, Azure CLI, Azure D
 - The offline model is a set of rules, not a language model. It shows the agent and its guardrails work, not how well a model chooses.
 - The deploy steps and the CI deploy job have not been run against Azure.
 - The chat-side approval only works if the client honours `mcp_approval_request`; the warehouse-side check does not depend on that.
+- nimble follows Jev's interface but is not Jev itself, and twelve smoke-test questions are not a benchmark.
 
 ## Sources
 
