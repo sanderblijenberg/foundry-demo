@@ -632,7 +632,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: 'WMS-tool: orderstatus opvragen'
+        title: Orderstatus opvragen
         tool_configurations: {}
         tool_label: get_order_status
         tool_name: get_order_status
@@ -708,7 +708,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: 'WMS-tool: voorraad opvragen'
+        title: Voorraad opvragen
         tool_configurations: {}
         tool_label: get_stock
         tool_name: get_stock
@@ -792,7 +792,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: 'WMS-tool: orders per status opvragen'
+        title: Orders per status opvragen
         tool_configurations: {}
         tool_label: list_orders
         tool_name: list_orders
@@ -883,7 +883,7 @@ workflow:
           id: 'true'
           logical_operator: and
         desc: ''
-        selected: false
+        selected: true
         title: Goedkeurings-id meegegeven?
         type: if-else
       height: 148
@@ -894,7 +894,7 @@ workflow:
       positionAbsolute:
         x: 2280
         y: 630
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -907,7 +907,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: 'WMS-tool: goedkeuring aanvragen'
+        title: Goedkeuring aanvragen
         tool_configurations: {}
         tool_label: request_order_release
         tool_name: request_order_release
@@ -945,7 +945,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: 'WMS-tool: order vrijgeven met goedkeuring'
+        title: Order vrijgeven met goedkeuring
         tool_configurations: {}
         tool_label: release_order
         tool_name: release_order
@@ -1088,7 +1088,7 @@ workflow:
         title: Antwoord naar de medewerker
         type: answer
         variables: []
-      height: 100
+      height: 102
       id: a_ok
       position:
         x: 4220
@@ -1387,7 +1387,7 @@ workflow:
           id: j_anders
           logical_operator: and
         desc: ''
-        selected: true
+        selected: false
         title: Route kiezen per soort vraag (zekerheid min. 0,8)
         type: if-else
       height: 518
@@ -1398,7 +1398,7 @@ workflow:
       positionAbsolute:
         x: 1280
         y: 260
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -1451,7 +1451,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: -758.5251718107938
-      y: -36.64246115844617
+      x: -31.525171810793836
+      y: 184.35753884155383
       zoom: 0.9244258924514022
   rag_pipeline_variables: []

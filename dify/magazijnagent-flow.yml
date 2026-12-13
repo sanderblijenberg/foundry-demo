@@ -500,7 +500,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: 'WMS-tool: orderstatus opvragen'
+        title: Orderstatus opvragen
         tool_configurations: {}
         tool_label: get_order_status
         tool_name: get_order_status
@@ -576,7 +576,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: 'WMS-tool: voorraad opvragen'
+        title: Voorraad opvragen
         tool_configurations: {}
         tool_label: get_stock
         tool_name: get_stock
@@ -660,7 +660,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: 'WMS-tool: orders per status opvragen'
+        title: Orders per status opvragen
         tool_configurations: {}
         tool_label: list_orders
         tool_name: list_orders
@@ -775,7 +775,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: 'WMS-tool: goedkeuring aanvragen'
+        title: Goedkeuring aanvragen
         tool_configurations: {}
         tool_label: request_order_release
         tool_name: request_order_release
@@ -813,7 +813,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: 'WMS-tool: order vrijgeven met goedkeuring'
+        title: Order vrijgeven met goedkeuring
         tool_configurations: {}
         tool_label: release_order
         tool_name: release_order
