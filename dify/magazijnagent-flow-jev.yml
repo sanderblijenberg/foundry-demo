@@ -516,7 +516,7 @@ workflow:
     - data:
         desc: ''
         selected: false
-        title: 'Start: vraag van de medewerker'
+        title: Vraag medewerker
         type: start
         variables: []
       height: 73
@@ -566,7 +566,7 @@ workflow:
         - sys
         - query
         selected: false
-        title: 'Bij twijfel: taalmodel bepaalt soort vraag'
+        title: Twijfelgeval
         type: question-classifier
         vision:
           enabled: false
@@ -607,7 +607,7 @@ workflow:
         - query
         reasoning_mode: function_call
         selected: false
-        title: Ordernummer uit de vraag halen
+        title: Ordernummer
         type: parameter-extractor
         vision:
           enabled: false
@@ -632,7 +632,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: Orderstatus opvragen
+        title: Orderstatus
         tool_configurations: {}
         tool_label: get_order_status
         tool_name: get_order_status
@@ -683,7 +683,7 @@ workflow:
         - query
         reasoning_mode: function_call
         selected: false
-        title: Artikel uit de vraag halen
+        title: Artikel
         type: parameter-extractor
         vision:
           enabled: false
@@ -708,7 +708,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: Voorraad opvragen
+        title: Voorraad
         tool_configurations: {}
         tool_label: get_stock
         tool_name: get_stock
@@ -767,7 +767,7 @@ workflow:
         - query
         reasoning_mode: function_call
         selected: false
-        title: Gevraagde orderstatus uit de vraag halen
+        title: Gevraagde status
         type: parameter-extractor
         vision:
           enabled: false
@@ -792,7 +792,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: Orders per status opvragen
+        title: Orders per status
         tool_configurations: {}
         tool_label: list_orders
         tool_name: list_orders
@@ -851,7 +851,7 @@ workflow:
         - query
         reasoning_mode: function_call
         selected: false
-        title: Order en goedkeurings-id uit de vraag halen
+        title: Order en goedkeurings-id
         type: parameter-extractor
         vision:
           enabled: false
@@ -884,7 +884,7 @@ workflow:
           logical_operator: and
         desc: ''
         selected: true
-        title: Goedkeurings-id meegegeven?
+        title: Goedkeurings-id?
         type: if-else
       height: 148
       id: if_appr
@@ -945,7 +945,7 @@ workflow:
         provider_name: Magazijn (demo-WMS)
         provider_type: mcp
         selected: false
-        title: Order vrijgeven met goedkeuring
+        title: Order vrijgeven
         tool_configurations: {}
         tool_label: release_order
         tool_name: release_order
@@ -982,7 +982,7 @@ workflow:
           goedkeuren of voorraad aanpassen zit bewust niet in mijn tools.
         desc: ''
         selected: false
-        title: 'Antwoord: verzoek valt buiten de tools'
+        title: Buiten de tools
         type: answer
         variables: []
       height: 180
@@ -1003,7 +1003,7 @@ workflow:
         desc: ''
         output_type: array[object]
         selected: false
-        title: WMS-gegevens samenvoegen
+        title: WMS-gegevens
         type: variable-aggregator
         variables:
         - - t_status
@@ -1062,7 +1062,7 @@ workflow:
 
             {{#agg.output#}}'
         selected: false
-        title: Antwoord formuleren (taalmodel)
+        title: Antwoord formuleren
         type: llm
         variables: []
         vision:
@@ -1085,7 +1085,7 @@ workflow:
         answer: '{{#llm.text#}}'
         desc: ''
         selected: false
-        title: Antwoord naar de medewerker
+        title: Resultaat
         type: answer
         variables: []
       height: 102
@@ -1107,7 +1107,7 @@ workflow:
           is niets veranderd. Melding: {{#t_status.error_message#}}{{#t_stock.error_message#}}{{#t_list.error_message#}}{{#t_req.error_message#}}{{#t_rel.error_message#}}'
         desc: ''
         selected: false
-        title: 'Antwoord: technische fout, WMS niet bereikbaar'
+        title: Technische fout
         type: answer
         variables: []
       height: 222
@@ -1128,7 +1128,7 @@ workflow:
         desc: ''
         output_type: string
         selected: false
-        title: WMS-meldingen samenvoegen
+        title: WMS-meldingen
         type: variable-aggregator
         variables:
         - - t_status
@@ -1170,7 +1170,7 @@ workflow:
           logical_operator: and
         desc: ''
         selected: false
-        title: Heeft het WMS geweigerd?
+        title: Geweigerd?
         type: if-else
       height: 148
       id: if_err
@@ -1193,7 +1193,7 @@ workflow:
           {{#agg_text.output#}}'
         desc: ''
         selected: false
-        title: 'Antwoord: weigering van het WMS'
+        title: Weigering WMS
         type: answer
         variables: []
       height: 134
@@ -1236,7 +1236,7 @@ workflow:
           max_connect_timeout: 5
           max_read_timeout: 20
           max_write_timeout: 5
-        title: 'Beslismodel (nimble): soort vraag bepalen'
+        title: Soort vraag
         type: http-request
         url: http://192.168.1.93:11434/v1/systemone
         variables: []
@@ -1272,7 +1272,7 @@ workflow:
             children: null
             type: number
         selected: false
-        title: Soort vraag en zekerheid uitlezen
+        title: Zekerheid uitlezen
         type: code
         variables:
         - value_selector:
@@ -1388,7 +1388,7 @@ workflow:
           logical_operator: and
         desc: ''
         selected: false
-        title: Route kiezen per soort vraag (zekerheid min. 0,8)
+        title: Route (zekerheid min. 0,8)
         type: if-else
       height: 518
       id: if_jev
@@ -1428,7 +1428,7 @@ workflow:
             children: null
             type: string
         selected: false
-        title: Verzoek aan beslismodel veilig opbouwen
+        title: Verzoek opbouwen
         type: code
         variables:
         - value_selector:
@@ -1451,7 +1451,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: -31.525171810793836
-      y: 184.35753884155383
+      x: -1069.5251718107938
+      y: 212.35753884155383
       zoom: 0.9244258924514022
   rag_pipeline_variables: []
