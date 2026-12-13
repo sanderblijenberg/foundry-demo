@@ -174,4 +174,4 @@ Prerequisites: an Azure subscription with a **budget alert**, Azure CLI, Azure D
 
 Built with Claude Code as a learning project for Azure AI Foundry.
 
-<!-- TODO(Sander, before publishing): describe your own part after your review, as in airsoft-deal-tracker. -->
+Sander Blijenberg chose the scenario, directed the build, reviewed the flows block by block and tested them in Dify. How it was deployed: [DEPLOY.md](DEPLOY.md).
