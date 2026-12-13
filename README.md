@@ -40,7 +40,7 @@ Python 3.13.
 ```
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt -r requirements-dev.txt   # Windows: .venv\Scripts\pip
-python -m pytest                 # 36 tests
+python -m pytest                 # 37 tests
 python -m evals.run_eval         # the ten questions, offline model
 ```
 
@@ -90,6 +90,8 @@ python -m evals.run_eval --live
 What the offline result shows: the plumbing and the guardrails work. What it does not show: that a real model picks the right tool every time. That is what `--live` is for; it has not been run yet.
 
 ## Run it on a self-hosted platform (Dify)
+
+Step by step, with the lessons from doing it: [DEPLOY.md](DEPLOY.md).
 
 The same MCP server also runs under Dify, a self-hosted, Foundry-like agent platform. Tested on 2026-12-12 and 13 with Dify 1.21.0 on a home TrueNAS server and models served by Ollama 0.40 on a local GPU, so no data leaves the house.
 
