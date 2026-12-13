@@ -13,8 +13,10 @@ if (-not $NoReset) {
     Stop-ScheduledTask -TaskName $task -ErrorAction SilentlyContinue
     $c = Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue
     if ($c) { Stop-Process -Id $c.OwningProcess -Force }
+    # Wait until the old instance is really gone, otherwise Start-ScheduledTask is ignored (task still "Running").
+    for ($i = 0; $i -lt 20 -and (Get-ScheduledTask -TaskName $task).State -eq 'Running'; $i++) { Start-Sleep -Milliseconds 500 }
     Start-ScheduledTask -TaskName $task
-    Start-Sleep -Seconds 6
+    for ($i = 0; $i -lt 30; $i++) { try { Invoke-RestMethod "http://127.0.0.1:8000/health" -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep -Seconds 1 } }
 }
 try { $h = Invoke-RestMethod "http://127.0.0.1:8000/health" -TimeoutSec 5; Report 'Backend (WMS + MCP)' ($h.status -eq 'ok') ($(if ($NoReset) { '' } else { 'teruggezet naar beginstand' })) } catch { Report 'Backend (WMS + MCP)' $false $_.Exception.Message }
 
@@ -37,4 +39,5 @@ try {
 try { $d = Invoke-WebRequest 'https://dify.home:8443/' -UseBasicParsing -TimeoutSec 10; Report 'Dify (dify.home)' ($d.StatusCode -lt 400) '' } catch { Report 'Dify (dify.home)' $false $_.Exception.Message }
 
 if ($ok) { Write-Host "`nKlaar voor de demo." } else { Write-Host "`nNiet alles is groen: zie FOUT hierboven."; exit 1 }
+
 

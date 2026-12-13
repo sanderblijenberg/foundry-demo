@@ -11,6 +11,8 @@ server, so no client can skip them:
 """
 from __future__ import annotations
 
+import re
+
 import copy
 import json
 import secrets
@@ -98,9 +100,18 @@ class Warehouse:
 
     def search_stock(self, text: str, limit: int = 10) -> list[dict]:
         words = text.lower().split()
-        hits = [s for s in self.stock.values()
-                if all(w in (s["sku"] + " " + s["description"]).lower() for w in words)]
-        return [self.get_stock(s["sku"]) for s in hits[:limit]]
+        haystack = {sku: (s["sku"] + " " + s["description"]).lower() for sku, s in self.stock.items()}
+        hits = [sku for sku, h in haystack.items() if all(w in h for w in words)]
+        if not hits:
+            # Fallback for mixed-language names ("LED-lampen E27"): match on a distinctive token,
+            # preferring tokens with a digit (sizes, codes) over plain words of 3+ letters.
+            tokens = [t for t in re.split(r"[^a-z0-9]+", text.lower()) if len(t) >= 3]
+            coded = [t for t in tokens if any(c.isdigit() for c in t)]
+            for group in (coded, tokens):
+                hits = [sku for sku, h in haystack.items() if any(re.search(rf"\b{re.escape(t)}\b", h) for t in group)]
+                if hits:
+                    break
+        return [self.get_stock(sku) for sku in hits[:limit]]
 
     def get_approval(self, approval_id: str) -> dict:
         approval = self.approvals.get(approval_id)

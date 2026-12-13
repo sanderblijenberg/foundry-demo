@@ -114,3 +114,9 @@ def test_keys_must_differ(monkeypatch):
     monkeypatch.setenv("WAREHOUSE_APPROVER_KEY", "same")
     with pytest.raises(RuntimeError, match="must differ"):
         create_app()
+
+
+def test_search_stock_falls_back_to_distinctive_token():
+    w = Warehouse.from_seed()
+    assert [s["sku"] for s in w.search_stock("LED-lampen E27")] == ["SKU-4001"]
+    assert w.search_stock("kartonnen dozen") == []
